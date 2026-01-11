@@ -1,0 +1,16 @@
+{
+  "name": "monitorping",
+  "version": "1.0.0",
+  "description": "A website monitoring system with SMTP email alerts managed by PM2",
+  "main": "index.js",
+  "author": "Ryan Constantino",
+  "license": "MIT",
+  "packageManager": "yarn@4.1.1",
+  "scripts": {
+    "start": "pm2 start index.js --name monitorping"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "nodemailer": "^7.0.12"
+  }
+}
