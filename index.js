@@ -4,6 +4,7 @@ const nodemailer = require('nodemailer');
 require('dotenv').config({ quiet: true });
 
 const ALERT_COOLDOWN = (Number(process.env.ALERT_COOLDOWN_HOURS) || 5) * 60 * 60 * 1000;
+const RETRY_DELAY_MS = (Number(process.env.RETRY_DELAY_SECONDS) || 5000);
 const alertHistory = new Map();
 
 const transporter = nodemailer.createTransport({
@@ -87,10 +88,18 @@ async function monitoringRoutine() {
     const sites = data.split('\n').map(s => s.trim()).filter(s => s !== '');
 
     for (const site of sites) {
-      const online = await checkWebsite(site);
+      let online = await checkWebsite(site);
 
       if (!online) {
-        console.log(`[OFFLINE] ${site}`);
+        console.log(`[WARN] ${site} failed first check. Retrying in ${RETRY_DELAY_MS/1000}s...`);
+
+        await new Promise(resolve => setTimeout(resolve, RETRY_DELAY_MS));
+
+        online = await checkWebsite(site);
+      }
+
+      if (!online) {
+        console.log(`[OFFLINE] ${site} confirmed offline.`);
 
         const lastAlertTime = alertHistory.get(site);
         const now = Date.now();

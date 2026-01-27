@@ -1,9 +1,7 @@
 # Monitor Ping Automation
-
 This project automates the monitoring process of website uptime. It is designed to run in the background using PM2, ensuring the service stays online and handles tasks automatically.
 
 ## Prerequisites
-
 Before running the project, make sure you have the following installed on your machine/server:
 
 * **Node.js** (Latest LTS version recommended)

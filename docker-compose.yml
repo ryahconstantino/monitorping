@@ -1,0 +1,24 @@
+services:
+  app:
+    build: .
+    container_name: monitorping
+    volumes:
+      - .:/app
+    environment:
+      - SMTP_HOST=mailhog
+      - SMTP_PORT=1025
+    networks:
+      - monitor_net
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: monitor_mailhog
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    networks:
+      - monitor_net
+
+networks:
+  monitor_net:
+    driver: bridge
