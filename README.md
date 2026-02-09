@@ -20,6 +20,8 @@ Clone this repository or download the files to your server.
 
 Open the terminal in the project folder.
 
+Docker: edit Dockerfile ENV TZ to your specific region and run ```docker compose``` up to start.
+
 Install the project dependencies using Yarn:
 
 ```bash
